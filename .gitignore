@@ -1,0 +1,8 @@
+# Keep personal exports and environment files out of the repository.
+*.json.backup
+career-wellness-backup-*.json
+career-wellness-legacy-*.json
+*.pdf
+.env*
+.DS_Store
+node_modules/
