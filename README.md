@@ -1,40 +1,91 @@
-# Career & Wellness AI — local-first PWA (v5.1)
+Career & Wellness AI
+A personal career, study and wellness companion — v5.1
 
-A mobile-first personal planner for working professionals, students and job switchers. No login, backend, API key or cloud database is required. This is a separate open-source-ready implementation; the former private hosted site is unchanged. The new version runs entirely in the browser.
+Career & Wellness AI is a mobile-first, local-first Progressive Web App (PWA) for working professionals, students and job switchers. Plan your learning around rotational work shifts, prepare for your next job, and track daily wellness in one place.
+Open the app
+Launch Career & Wellness AI
 
-## Getting started
-1. Run a local static development server from the folder containing index.html:
-   ```sh
+Open the GitHub Pages address on your mobile or desktop browser. No login, installation fee, AI API key, backend or cloud database is required for the tracking features.
+Getting started
+1. Open the app using the link above.
+2. Enter your preferred name, existing skills, job target and work location.
+3. Configure your monthly shift, commute and available study time.
+4. Follow the personalized roadmap, complete daily tasks and take mock tests.
+5. Export regular backups to keep a copy of your records.
+Key features
+Module	Functionality
+Personal dashboard	Personalized onboarding, daily overview and progress
+Study planner	Role-based roadmaps, daily tasks, English practice and learning resources
+Mock tests	Scores, answer explanations, retakes and attempt history
+Shift planner	Monthly rotational shifts, flexible daily timetable and recovery days
+Calendar	Configurable study reminders and calendar event (ICS) export
+Wellness	Meal, protein and vitamin logs with optional reference estimates
+Career	Job search links, application tracking, project milestones and resume workspace
+Notes & PDFs	Local document storage, notes and downloads
+Data management	Export and import JSON record backups
+AI coach	Optional prompts for an external AI chat; no direct AI API integration
+Career roadmaps
+Choose from the following supported tracks:
+- Data Analyst
+- Generative AI Analyst
+- Data Analyst + Generative AI
+- Business Analyst
+- Software Developer
+- Data Engineer
+- Custom career preference
+Named role tracks contain original curated learning plans of eight weeks, or twelve weeks for the combined track. A custom roadmap is created using the job title and learning topics entered by the user.
+
+The completion percentage reflects checked primary learning tasks divided by all planned primary learning tasks. Review days count; recovery-only days do not count toward completed learning tasks. Progress measures recorded activity, not mastery. Each named track includes three five-question mock tests, explanations and attempt history. The custom track provides general learning and interview-readiness quizzes, not specialized certification exams. Switching career tracks restores the previous roadmap where available.
+Install on mobile
+Android
+1. Open the published app directly in Google Chrome.
+2. Open the three-dot browser menu.
+3. Select Install app or Add to Home screen, if available.
+4. Confirm and open the app from your home screen.
+iPhone
+1. Open the published app in Safari.
+2. Tap Share.
+3. Select Add to Home Screen (enable Open as Web App if offered).
+4. Tap Add.
+The in-app Install app button also provides installation guidance. Browser and device support may vary; installation still needs verification on physical devices.
+What's new in v5.1
+- Clean white theme with neutral gray borders and slate controls.
+- White PWA splash background and mobile browser theme.
+- Personalized career roadmaps and study completion percentages.
+- Mock tests and performance history.
+- Monthly shift-aware planning.
+- Login-free, local-first architecture.
+- Relative asset paths for GitHub Pages deployment.
+The original app icon and existing storage keys are preserved.
+Technology stack
+- HTML5, CSS3 and vanilla JavaScript
+- Web App Manifest and service worker (PWA)
+- LocalStorage for records and preferences
+- IndexedDB for PDF storage
+- GitHub Pages for static hosting
+Storage and privacy
+The app runs in the browser. Records are stored in the current browser's LocalStorage and PDFs use IndexedDB. The service worker caches application assets only. Different devices have separate records; people using the same browser profile can access the same records.
+
+The public website can be opened by anyone. There is no authentication, cloud synchronization or account-based isolation. Never commit personal backups, health information, resumes or sensitive documents to this public GitHub repository. Clearing site data, uninstalling, browser storage restrictions or moving to a different website origin may remove local records. Export JSON backups regularly and download PDFs separately.
+
+For migration from the earlier private hosted app, export the JSON backup from Coach, then import into this version. Download and upload PDFs separately. The repository contains source code, not those personal records.
+
+The external AI coach does not automatically send records or invoke an AI API. Nutrition estimates are reference values, not medical advice.
+Developer setup (optional)
+Localhost is only for developers testing the source code on their own computer. It is not the public website address.
+1. Clone the repository or download its source:
+   git clone https://github.com/Alchurimonica/career-wellness-ai.git
+   cd career-wellness-ai
+2. Start a local static web server:
    python -m http.server 8000
-   ```
-2. Open http://localhost:8000 in a regular browser. Configure your preferred name, target role, skills, work location, shift and study time.
-3. To deploy to GitHub Pages: create a repository, upload the contents of this folder (including index.html and manifest.webmanifest), then enable GitHub Pages from the repository Settings > Pages, selecting your main branch and root folder. Open the URL shown by GitHub after publication. A public repository/page exposes only the application files, not records in the browser. For private repository Pages availability, check your GitHub plan/settings.
-4. Alternatively, use any HTTPS static host, such as Cloudflare Pages. Build command: none. Output directory: this folder.
-5. Open the published URL directly in Chrome on Android; use the browser install menu or the in-app Install app button. On iPhone open in Safari > Share > Add to Home Screen. PWA paths are relative so a GitHub project subdirectory works. Installability still needs a real device test.
-
-## Personalization and preparation
-Select Data Analyst, Generative AI Analyst, Data + Generative AI, Business Analyst, Software Developer, or Data Engineer. Each named track has an original curated technical curriculum (8 weeks, or 12 weeks for the combined track), a daily learning task, supporting practice and English/career activity. A custom career option builds a structured plan based on the job title and topics entered by the user, rather than pretending to generate specialized content for an arbitrary profession.
-
-The completion percentage is calculated from the number of checked primary learning tasks in the complete roadmap divided by the total planned daily learning tasks. Reviews count as learning tasks. Recovery-only days do not count toward the learning numerator. The percentage measures recorded activity, not proficiency. Use the mock tests to assess understanding. Each named track has three 5-question original quizzes, per-attempt scores, answer explanations and history. The custom track has general learning and interview-readiness quizzes, not automatically generated industry certification questions. All tests can be retaken. Changing role restores that track's previous roadmap where available; changes to dates or custom topics can affect which tasks count.
-
-## Included modules
-- Personalized onboarding and dashboard, monthly rotational shift schedule and daily timetable.
-- Role-specific roadmaps, study activity, English practice, mock tests and mobile study resources.
-- Study calendar with configurable reminders, ICS export for calendar notifications.
-- Wellness log, meal and protein/vitamin tracking with optional reference estimates.
-- Career tracking, job search links, project milestones and resume workspace.
-- Notes and locally saved PDFs; JSON record backup and PDF download.
-- Optional external coach prompt. No AI API is invoked, and no records are sent automatically. Nutrition estimates are not medical advice.
-
-## Storage and privacy
-All records are stored in the current browser's localStorage; PDFs use IndexedDB. The service worker caches app assets only. On different devices, users have independent records, not shared cloud accounts. People using the same browser profile can access the same local records. Anyone with an accessible public app URL can open the app; there is no authorization or cross-device sync. Do not add sensitive data to the Git repository, nor publish real user backups. Clearing website data, uninstalling, private browsing restrictions, storage eviction, or changing origin may remove records. Export backups regularly and download PDFs separately.
-The old hosted app used server-side identity storage. Export its JSON backup in Coach if needed, then import into the new version; PDFs need to be downloaded from the old app and uploaded separately. The ZIP doesn't include those files or records. Existing personal settings have been removed from code.
-
-## Tests
-- All JavaScript files can be checked using node --check.
-- Run `node tests/smoke.cjs` to test role plans, progress, test scoring and history, template rendering, local record saving and career switching with lightweight browser mocks.
-- Real browser verification of first-use onboarding, account-free PDF storage and viewing, mobile installation, offline reload, UI interaction, font/layout and notifications must still be performed after hosting.
-- Reminders inside the app work while it is open subject to browser permission. Export the calendar events to a phone calendar for reminders when the app is closed.
-
-## White theme (v5.1)
-White surfaces, neutral gray text/borders and high-contrast slate controls are used on desktop and mobile, including the PWA theme and splash background. This update forces light mode and keeps the same data storage keys; the original installed app icon is unchanged.
+3. Visit http://localhost:8000 in your browser.
+No package installation, environment variables or build command is required.
+Deployment
+This project is configured for static hosting. On GitHub, select Settings → Pages → Deploy from a branch, then main → / (root) and save. The expected published URL is the app link at the top of this README. Confirm deployment status in the repository's Actions tab. Alternatively, another HTTPS static host such as Cloudflare Pages can serve the root folder without a build command.
+Testing
+- JavaScript syntax checks and dependency-free smoke tests for role plans, progress, quiz scoring/history, template rendering, career switching and simulated local record saving passed before deployment.
+- Run the smoke tests locally:
+  node tests/smoke.cjs
+- Real-device/browser verification of onboarding, PDF storage and viewing, installation, offline behavior, layout and notifications remains pending.
+- App reminders work while the app is open, subject to browser permission. Export ICS events to your phone's calendar for reminders when the app is closed.
+See [TEST-REPORT.md](TEST-REPORT.md) for the implementation verification summary.
